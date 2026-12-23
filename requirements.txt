@@ -1,0 +1,7 @@
+# PyYAML parses the Agent_Manifest, and boto3 reads it out of Parameter Store when
+# deployed — the manifest cannot travel in the image, because the image is built from a
+# regenerated scaffold that carries neither the bound model nor the written prompts.
+# Everything else the entry point needs — HTTP, JSON, subprocess management — is in the
+# standard library.
+PyYAML==6.0.2
+boto3==1.44.18

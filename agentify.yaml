@@ -1,0 +1,14 @@
+# Agentify starter: Restaurant booking and menu helper (https://agentify.fyi/templates/restaurant-booking)
+# runsOn: agentcore
+# channels: telegram, embed
+# The system prompt is filled in by Agentify when you create the project from the template.
+version: "1"
+name: "Restaurant booking and menu helper"
+framework: openclaw
+config:
+  agentSlug: restaurant-booking
+model:
+  provider: bedrock-default
+  modelId: us.anthropic.claude-haiku-4-5-20251001-v1:0
+prompts:
+  system: ""

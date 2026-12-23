@@ -1,0 +1,50 @@
+{
+  "plugins": {
+    "entries": {
+      "amazon-bedrock": {
+        "enabled": true
+      }
+    }
+  },
+  "gateway": {
+    "mode": "local",
+    "port": ${AGENTIFY_GATEWAY_PORT},
+    "bind": "loopback",
+    "auth": {
+      "token": "${OPENCLAW_AUTH_TOKEN}"
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "amazon-bedrock": {
+        "baseUrl": "https://bedrock-runtime.${AWS_REGION}.amazonaws.com",
+        "api": "bedrock-converse-stream",
+        "auth": "aws-sdk",
+        "models": [
+          {
+            "id": "${BEDROCK_MODEL_ID}",
+            "name": "Bound model",
+            "input": ["text"],
+            "contextWindow": ${AGENTIFY_CONTEXT_WINDOW},
+            "maxTokens": ${AGENTIFY_MAX_OUTPUT_TOKENS},
+            "reasoning": false
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "amazon-bedrock/${BEDROCK_MODEL_ID}"
+      }
+    }
+  }
+}
